@@ -209,7 +209,7 @@ app.get('/api/risks', authenticateToken, async (req, res) => {
         res.status(500).json({ error: err.message });
     }
 });
-const PORT = 5000;
+const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
     console.log(`\n🚀 Server running at http://localhost:${PORT}\n`);
 });
