@@ -8,10 +8,11 @@ app.use(cors());
 app.use(express.json());
 const JWT_SECRET = 'digital_footprint_secret_key_2026';
 const dbConfig = {
-    host: 'localhost',
-    user: 'root',
-    password: 'RootPassword1234',
-    database: 'DigitalFootprintDB',
+    host: process.env.DB_HOST || 'localhost',
+    port: process.env.DB_PORT || 3306,
+    user: process.env.DB_USER || 'root',
+    password: process.env.DB_PASSWORD || 'YOUR_LOCAL_PASSWORD',
+    database: process.env.DB_NAME || 'DigitalFootprintDB',
     waitForConnections: true,
     connectionLimit: 10
 };
